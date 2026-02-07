@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day, My Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-red: #e11d48;
+            --rose-pink: #fb7185;
+            --soft-white: #fff5f5;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-romantic {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-elegant {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Floating Petal Animation */
+        .petal {
+            position: absolute;
+            background-color: var(--rose-pink);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Heart Pulse Animation */
+        .heart-beat {
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(225, 29, 72, 0.1);
+        }
+
+        .explosion-petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 1.5s cubic-bezier(0.1, 0.5, 0.1, 1), opacity 1.5s ease-out;
+        }
+
+        #surprise-btn:hover {
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.6);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <!-- Ambient Floating Petals -->
+    <div id="petal-container"></div>
+
+    <div class="glass-card max-w-lg w-full rounded-3xl p-8 md:p-12 text-center relative z-10">
+        <div class="mb-6 flex justify-center">
+            <svg class="heart-beat w-20 h-20 text-rose-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+            </svg>
+        </div>
+
+        <h2 class="text-rose-500 font-elegant text-3xl mb-2">February 7th, 2026</h2>
+        <h1 class="font-romantic text-6xl md:text-7xl text-rose-700 mb-6">Happy Rose Day!</h1>
+        
+        <p class="text-gray-700 text-lg leading-relaxed mb-8 italic">
+            "A single rose can be my garden... a single friend, my world. But you are my everything. Sending you a virtual rose filled with all my love today."
+        </p>
+
+        <div class="relative group">
+            <button id="surprise-btn" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold py-4 px-10 rounded-full text-xl transition-all duration-300 shadow-lg">
+                Click for a Surprise ❤️
+            </button>
+            <p class="mt-4 text-rose-400 text-sm animate-pulse">Touch the heart of our love</p>
+        </div>
+
+        <!-- Hidden Message (Reveals after explosion) -->
+        <div id="extra-message" class="mt-8 opacity-0 transition-opacity duration-1000">
+            <p class="font-elegant text-2xl text-rose-800">You deserve all the flowers in the world.</p>
+        </div>
+    </div>
+
+    <script>
+        // Background Petals
+        function createPetal() {
+            const container = document.getElementById('petal-container');
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            
+            const size = Math.random() * 15 + 10;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 5 + 5;
+            const delay = Math.random() * 5;
+            
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${left}%`;
+            petal.style.animation = `fall ${duration}s linear ${delay}s infinite`;
+            petal.style.backgroundColor = `hsl(${Math.random() * 10 + 345}, 80%, ${Math.random() * 20 + 70}%)`;
+            
+            container.appendChild(petal);
+        }
+
+        // Initialize background animation
+        for (let i = 0; i < 30; i++) {
+            createPetal();
+        }
+
+        // Surprise Explosion Logic
+        const surpriseBtn = document.getElementById('surprise-btn');
+        const extraMessage = document.getElementById('extra-message');
+
+        surpriseBtn.addEventListener('click', (e) => {
+            const rect = surpriseBtn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // Create 100 explosion petals
+            for (let i = 0; i < 100; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'explosion-petal';
+                
+                // Randomize petal look
+                const size = Math.random() * 20 + 10;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.backgroundColor = i % 2 === 0 ? '#e11d48' : '#fb7185';
+                petal.style.borderRadius = '150% 0 150% 0';
+                petal.style.opacity = '1';
+                
+                // Position at button center
+                petal.style.left = `${centerX}px`;
+                petal.style.top = `${centerY}px`;
+                
+                document.body.appendChild(petal);
+
+                // Calculate trajectory
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 1000 + 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                const rotate = Math.random() * 720;
+
+                // Animate
+                setTimeout(() => {
+                    petal.style.transform = `translate(${tx}px, ${ty}px) rotate(${rotate}deg)`;
+                    petal.style.opacity = '0';
+                }, 10);
+
+                // Cleanup
+                setTimeout(() => {
+                    petal.remove();
+                }, 2000);
+            }
+
+            // UI Changes after click
+            surpriseBtn.innerHTML = "I Love You! 🌹";
+            surpriseBtn.classList.replace('bg-rose-600', 'bg-red-500');
+            extraMessage.style.opacity = '1';
+            
+            // Add a slight shake to the card
+            document.querySelector('.glass-card').style.animation = 'none';
+            void document.querySelector('.glass-card').offsetWidth;
+            document.querySelector('.glass-card').style.transition = 'transform 0.1s';
+            document.querySelector('.glass-card').style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                document.querySelector('.glass-card').style.transform = 'scale(1)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
